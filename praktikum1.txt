@@ -1,0 +1,62 @@
+numpy buat operasi aritmatik
+pandas buat baca dataset
+seaburn buat grafik
+
+//
+df.dtypes buat ngeliat tipe data
+
+cat_col = ["gender", "ever_married", "work_type", "Residence_type", "smoking_status"]
+
+for col in cat_col:
+    df[col] = df[col].astype('category')
+
+df.dtypes
+// buat ubah tipe data objek jadi tipe data kategori
+
+
+//
+df.isnull().sum()
+// ngejumlahin semua kolom yang ada sama ngebedain data yang kosong
+
+//
+df['bmi'] = df['bmi'].fillna(df['bmi'].median())
+
+df.head()
+// buat ngisi data kosong dengan nilai median dari kolom dmi dan ditampilin dari yang paling banyak
+
+//
+df.isnull().sum()
+// sama kayak sebelumnya
+
+//
+sns.boxplot(x="bmi", data = df)
+plt.title("Distribusi Kelas BMI")
+plt.show()
+// ngambil variabel bmi dan dari data df
+
+//
+Q1 = df['age'].quantile(1/4)
+Q3 = df['age'].quantile(3/4)
+
+IQR = Q3 - Q1
+
+lower_bound = Q1 - 3/2 * IQR
+upper_bound = Q3 + 3/2 * IQR
+
+outliers = df[(df["age"] < lower_bound) | (df["age"] > upper_bound)]
+print("Jumlah outlier umur: ", len(outliers))
+// pake quartil 1 dan quartil 3 buat nyari data batas bawah dan batas atas dan nampilin nilai outliers
+
+//
+num_df = df.select_dtypes(include = ['int64', 'float64'])
+
+plt.figure(figsize = (10,6))
+sns.heatmap(num_df.corr(), annot = True, cmap = "coolwarm")
+plt.show()
+// nampilin grafik cmap untuk mendekati angka 1
+
+//
+sns.boxplot(x = "stroke", y = "age", data = df)
+plt.title("hubungan umur dengan data stroke")
+plt.show()
+// visualisasi pake seaborn dengan umur (soalnya paling deket sama angka 1)
